@@ -1,0 +1,1622 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<title>Barangay Clearance Portal – Bantay, Ilocos Sur</title> 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" /> 
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" /> 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style> 
+:root { 
+  --primary: #0f172a;
+  --primary-light: #1e293b;
+  --gold: #b45309;
+  --gold-light: #fef3c7;
+  --gold-accent: #d97706;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  --surface: #ffffff; 
+  --surface-muted: #f8fafc;
+  --text: #334155; 
+  --text-muted: #64748b; 
+  --border: #e2e8f0; 
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.08);
+  --red: #ef4444;
+  --green: #10b981;
+} 
+
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+} 
+
+body { 
+  font-family: 'Plus Jakarta Sans', sans-serif; 
+  background: var(--bg-gradient); 
+  color: var(--text); 
+  min-height: 100vh; 
+  display: flex;
+  flex-direction: column;
+} 
+
+a { color: inherit; text-decoration: none; } 
+
+/* ── HEADER & NAVIGATION ── */ 
+.site-header { 
+  background: var(--primary); 
+  box-shadow: var(--shadow-md); 
+  position: relative; 
+  z-index: 20; 
+  flex-shrink: 0;
+} 
+.header-inner { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  gap: 20px; 
+  padding: 16px 32px; 
+  max-width: 1400px; 
+  margin: 0 auto; 
+} 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-seal { 
+  width: 48px; 
+  height: 48px; 
+  background: linear-gradient(135deg, #f59e0b, #d97706); 
+  border-radius: var(--radius-md); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  color: #fff; 
+  font-size: 22px; 
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+} 
+.header-text h1 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 1.4rem; 
+  font-weight: 700;
+  color: #fff; 
+  line-height: 1.2; 
+  margin: 0;
+} 
+.header-text p { 
+  font-size: 0.75rem; 
+  color: #94a3b8; 
+  letter-spacing: 0.05em; 
+  text-transform: uppercase; 
+  margin-top: 2px; 
+  margin-bottom: 0;
+  font-weight: 500;
+} 
+.nav-tabs-custom { 
+  display: flex; 
+  gap: 8px; 
+  max-width: 1400px; 
+  margin: 0 auto; 
+  padding: 0 32px 12px 32px;
+} 
+.nav-tab-btn { 
+  padding: 10px 20px; 
+  background: transparent; 
+  border: none; 
+  color: #94a3b8; 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+} 
+.nav-tab-btn:hover { 
+  color: #fff; 
+  background: rgba(255,255,255,.05); 
+} 
+.nav-tab-btn.active { 
+  color: #fff; 
+  background: rgba(255, 255, 255, 0.1); 
+} 
+
+/* ── SECTIONS ── */ 
+.section { 
+  display: none; 
+  flex-direction: column;
+} 
+.section.active { 
+  display: flex; 
+} 
+
+.public-hero { 
+  background: #fff; 
+  padding: 20px 32px; 
+  text-align: center; 
+  border-bottom: 1px solid var(--border); 
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+} 
+.public-hero h2 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 1.65rem; 
+  color: var(--primary); 
+  font-weight: 700;
+  margin-bottom: 2px; 
+} 
+.public-hero p { 
+  color: var(--text-muted); 
+  font-size: 0.85rem; 
+  margin-bottom: 0;
+} 
+
+.section-body-container {
+  padding: 24px 24px 40px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ── FORMS & CARDS ── */ 
+.form-card { 
+  background: var(--surface); 
+  border: 1px solid var(--border); 
+  border-radius: var(--radius-lg); 
+  padding: 28px; 
+  box-shadow: var(--shadow-lg); 
+  width: 100%;
+  max-width: 1000px; 
+  margin: 0 auto;
+} 
+.form-section-title { 
+  font-size: 0.85rem; 
+  font-weight: 700;
+  color: var(--gold-accent); 
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border); 
+  padding-bottom: 6px; 
+  margin-bottom: 16px; 
+  margin-top: 24px; 
+} 
+.form-section-title:first-of-type { margin-top: 0; } 
+.form-label { 
+  font-size: 0.78rem; 
+  font-weight: 600; 
+  color: var(--text); 
+  margin-bottom: 4px; 
+  display: block; 
+} 
+.form-control, .form-select { 
+  border: 1.5px solid var(--border); 
+  border-radius: var(--radius-sm); 
+  padding: 8px 12px; 
+  font-size: 0.88rem; 
+  background: var(--surface-muted); 
+  color: var(--text);
+  transition: all 0.2s ease; 
+} 
+.form-control:focus, .form-select:focus { 
+  border-color: var(--gold-accent); 
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1); 
+  outline: none; 
+} 
+.btn-submit { 
+  width: 100%; 
+  padding: 12px 24px; 
+  background: var(--primary); 
+  color: #fff; 
+  border: none; 
+  border-radius: var(--radius-sm); 
+  font-size: 0.95rem; 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+  margin-top: 24px; 
+} 
+.btn-submit:hover { background: var(--primary-light); transform: translateY(-1px); } 
+.btn-submit:active { transform: translateY(0); }
+
+/* ── TRACK PANEL ── */ 
+.track-panel .form-card { 
+  max-width: 600px;
+  padding: 32px;
+} 
+.track-panel .btn-submit { 
+  width: auto; 
+  padding: 10px 24px; 
+  margin-top: 0;
+} 
+
+/* ── ADMIN DASHBOARD ── */
+.dashboard-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-header { 
+  background: var(--primary); 
+  padding: 20px 28px; 
+  box-shadow: var(--shadow-md); 
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+} 
+.stats-bar { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 16px; 
+  margin-bottom: 20px;
+  flex-shrink: 0;
+} 
+.stat-cell { 
+  padding: 20px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid var(--border); 
+  border-radius: var(--radius-md); 
+  background: var(--surface); 
+  box-shadow: var(--shadow-sm); 
+} 
+.stat-cell .lbl { 
+  font-size: 0.75rem; 
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-bottom: 6px;
+} 
+.stat-cell .num { 
+  font-size: 1.75rem; 
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary);
+} 
+.stat-cell .num.gold { color: var(--gold-accent); } 
+.stat-cell .num.green { color: var(--green); } 
+.stat-cell .num.red { color: var(--red); } 
+
+.filter-bar { 
+  padding: 14px 20px; 
+  background: var(--surface); 
+  border: 1px solid var(--border); 
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); 
+  margin-bottom: 20px; 
+  display: flex;
+  align-items: center; 
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+} 
+.search-input { 
+  margin-left: auto; 
+  min-width: 320px; 
+} 
+
+/* ── CARD GRID VIEW ── */
+.requests-list-wrapper {
+  padding-right: 4px;
+}
+.requests-list { 
+  display: grid; 
+  gap: 16px; 
+  grid-template-columns: repeat(3, minmax(0, 1fr)); 
+} 
+@media (max-width: 1200px) {
+  .requests-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .requests-list { grid-template-columns: 1fr; }
+}
+
+.request-card { 
+  background: #fff;
+  border-radius: var(--radius-md); 
+  border: 1px solid var(--border); 
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+} 
+.request-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.request-card-header { 
+  padding: 16px; 
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+} 
+.request-card-body { 
+  padding: 16px; 
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+} 
+.detail-grid { 
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 12px;
+  margin-bottom: 16px;
+} 
+.action-row { 
+  display: flex;
+  justify-content: flex-end; 
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+} 
+.empty-state { 
+  grid-column: 1 / -1;
+  background: #fff; 
+  padding: 48px 24px; 
+  border-radius: var(--radius-md); 
+  border: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+} 
+.empty-state .icon {
+  font-size: 2rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* ── ADMIN LOGIN ── */ 
+.login-wrap { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 40px 20px;
+} 
+.login-card { 
+  background: #fff; 
+  border: 1px solid var(--border); 
+  border-radius: var(--radius-lg); 
+  padding: 40px; 
+  width: 100%; 
+  max-width: 420px; 
+  box-shadow: var(--shadow-lg); 
+} 
+.login-card .lock-icon { 
+  font-size: 36px; 
+  text-align: center; 
+  margin-bottom: 12px; 
+  color: var(--gold-accent);
+} 
+.login-card h2 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 1.5rem; 
+  font-weight: 700;
+  text-align: center; 
+  color: var(--primary); 
+} 
+.login-card p { 
+  font-size: 0.85rem; 
+  text-align: center; 
+  color: var(--text-muted); 
+  margin-bottom: 24px; 
+} 
+.btn-login { 
+  width: 100%; 
+  padding: 12px; 
+  background: var(--primary); 
+  color: #fff; 
+  border: none; 
+  border-radius: var(--radius-sm); 
+  font-size: 0.95rem; 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: background 0.2s;
+} 
+.btn-login:hover { background: var(--primary-light); }
+
+/* ── UTILITIES & BADGES ── */ 
+.dashboard-header h2 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.3rem; margin: 0; } 
+
+/* Icon-only Sign Out Button */
+.btn-logout { 
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fecaca;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.btn-logout:hover { 
+  background: var(--red);
+  color: #fff;
+  transform: rotate(-8deg) scale(1.05);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+}
+.btn-logout i {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.filter-btn { padding: 8px 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all 0.2s; } 
+.filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); } 
+.req-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-light); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600; } 
+.req-info .name { font-weight: 600; font-size: 0.9rem; color: var(--primary); } 
+.req-info .meta { font-size: 0.75rem; color: var(--text-muted); } 
+.status-badge { padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; margin-left: auto;} 
+.status-badge.pending { background: #fef3c7; color: #92400e; } 
+.status-badge.approved { background: #d1fae5; color: #065f46; } 
+.status-badge.rejected { background: #fee2e2; color: #991b1b; } 
+.detail-item .lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.02em; } 
+.detail-item .val { font-size: 0.85rem; color: var(--text); margin-top: 2px; font-weight: 500; } 
+.btn-action { padding: 6px 14px; border-radius: var(--radius-sm); border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; } 
+.btn-action:hover { opacity: 0.9; }
+.btn-action.approve { background: var(--green); color: #fff; } 
+.btn-action.reject { background: var(--red); color: #fff; } 
+.btn-action.delete { background: #f1f5f9; color: var(--text-muted); } 
+
+.tracking-box { background: var(--primary); border-radius: var(--radius-md); padding: 24px; margin-top: 24px; text-align: center; box-shadow: var(--shadow-md); } 
+.tracking-box .label { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; font-weight: 600; } 
+.tracking-box .track-id { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.6rem; color: #fff; font-weight: 700; letter-spacing: 0.05em; margin: 6px 0; } 
+.tracking-box .note { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; } 
+
+.toast-container {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  left: auto;
+  transform: none;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  align-items: stretch;
+  pointer-events: none;
+}
+.toast-item {
+  --tc-accent: #38bdf8;
+  --tc-accent-2: #6366f1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 14px 14px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #f8fafc;
+  background:
+    linear-gradient(135deg, rgba(15,23,42,0.92), rgba(15,23,42,0.78)),
+    linear-gradient(135deg, var(--tc-accent), var(--tc-accent-2));
+  background-blend-mode: normal;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 18px 40px -12px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 20px 60px -20px color-mix(in srgb, var(--tc-accent) 50%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  overflow: hidden;
+  pointer-events: auto;
+  transform: translateX(120%) scale(0.96);
+  opacity: 0;
+  animation: toastIn 0.45s cubic-bezier(.2,.9,.25,1.2) forwards;
+}
+.toast-item.toast-out { animation: toastOut 0.35s ease forwards; }
+.toast-item::before {
+  content: "";
+  position: absolute; inset: 0 auto 0 0; width: 4px;
+  background: linear-gradient(180deg, var(--tc-accent), var(--tc-accent-2));
+  border-radius: 4px 0 0 4px;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tc-accent) 70%, transparent);
+}
+.toast-item::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--tc-accent), var(--tc-accent-2));
+  transform-origin: left center;
+  animation: toastBar 3s linear forwards;
+  opacity: 0.85;
+}
+.toast-item .toast-ico {
+  width: 36px; height: 36px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.05rem; color: #fff;
+  background: linear-gradient(135deg, var(--tc-accent), var(--tc-accent-2));
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--tc-accent) 60%, transparent),
+              inset 0 0 0 1px rgba(255,255,255,0.18);
+  flex-shrink: 0;
+}
+.toast-item .toast-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.toast-item .toast-title {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--tc-accent) 80%, #cbd5e1);
+  font-weight: 700;
+}
+.toast-item .toast-msg { color: #e2e8f0; line-height: 1.35; word-break: break-word; }
+.toast-item .toast-close {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #94a3b8;
+  width: 26px; height: 26px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+.toast-item .toast-close:hover { color: #fff; background: rgba(255,255,255,0.1); transform: rotate(90deg); }
+.toast-item.success { --tc-accent: #22c55e; --tc-accent-2: #14b8a6; }
+.toast-item.error   { --tc-accent: #ef4444; --tc-accent-2: #f43f5e; }
+.toast-item.default { --tc-accent: #38bdf8; --tc-accent-2: #6366f1; }
+@keyframes toastIn {
+  0%   { transform: translateX(120%) scale(0.96); opacity: 0; }
+  60%  { transform: translateX(-6px) scale(1.01); opacity: 1; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+@keyframes toastOut {
+  to { transform: translateX(120%) scale(0.95); opacity: 0; }
+}
+@keyframes toastBar {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ── HAMBURGER MENU BUTTON ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── RESPONSIVE BREAKPOINTS ── */
+
+/* Sign Out Button Responsiveness */
+@media (max-width: 768px) {
+  .dashboard-header { 
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .btn-logout {
+    width: 38px;
+    height: 38px;
+  }
+  .btn-logout i { font-size: 1.1rem; }
+}
+
+/* Large tablets / small desktops */
+@media (max-width: 1024px) {
+  .dashboard-container { padding: 16px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .requests-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-input { min-width: 200px; }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .header-inner { padding: 12px 16px; }
+  .header-text h1 { font-size: 1.1rem; }
+  .header-text p { display: none; }
+
+  .hamburger { display: flex; }
+
+  .nav-tabs-custom {
+    max-height: 0;
+    opacity: 0;
+    padding: 0 16px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav-tabs-custom.open {
+    max-height: 300px;
+    opacity: 1;
+    padding: 8px 16px 12px 16px;
+  }
+  .nav-tab-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+  }
+
+  .public-hero { padding: 16px; }
+  .public-hero h2 { font-size: 1.35rem; }
+
+  .section-body-container { padding: 16px 16px 32px 16px; }
+  .form-card { padding: 20px; border-radius: var(--radius-md); }
+
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat-cell { padding: 16px; }
+  .stat-cell .num { font-size: 1.5rem; }
+
+  .filter-bar { flex-wrap: wrap; gap: 8px; padding: 12px; }
+  .filter-btn { font-size: 0.75rem; padding: 7px 12px; }
+  .search-input { min-width: 0; width: 100%; margin-left: 0; }
+
+  .dashboard-header { flex-direction: row; justify-content: space-between; align-items: center; }
+  .dashboard-header h2 { font-size: 1.1rem; }
+
+  .requests-list { grid-template-columns: 1fr; }
+
+  .detail-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .toast-container {
+    top: auto; bottom: 16px;
+    right: 12px; left: 12px;
+    width: auto; max-width: none;
+    align-items: stretch;
+  }
+  .toast-item {
+    padding: 12px 12px 14px 12px;
+    border-radius: 18px;
+    grid-template-columns: 40px 1fr 28px;
+    gap: 10px;
+    transform: translateY(140%) scale(0.96);
+    animation: toastInMobile 0.45s cubic-bezier(.2,.9,.25,1.2) forwards;
+  }
+  .toast-item.toast-out { animation: toastOutMobile 0.35s ease forwards; }
+  .toast-item .toast-ico { width: 34px; height: 34px; border-radius: 11px; font-size: 1rem; }
+  .toast-item .toast-title { font-size: 0.62rem; letter-spacing: 0.16em; }
+  .toast-item .toast-msg { font-size: 0.82rem; }
+  .toast-item::before { width: 5px; }
+  @keyframes toastInMobile {
+    0%   { transform: translateY(140%) scale(0.95); opacity: 0; }
+    60%  { transform: translateY(-4px) scale(1.01); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes toastOutMobile {
+    to { transform: translateY(140%) scale(0.95); opacity: 0; }
+  }
+
+  .login-card { padding: 28px 20px; }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .header-seal { width: 40px; height: 40px; font-size: 18px; }
+  .header-text h1 { font-size: 0.95rem; line-height: 1.3; }
+  .header-brand { gap: 10px; }
+
+  .public-hero h2 { font-size: 1.2rem; }
+  .public-hero p { font-size: 0.8rem; }
+
+  .section-body-container { padding: 12px 12px 28px 12px; }
+  .form-card { padding: 16px; }
+  .form-section-title { font-size: 0.78rem; }
+
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-cell { padding: 14px 12px; }
+  .stat-cell .lbl { font-size: 0.68rem; }
+  .stat-cell .num { font-size: 1.3rem; }
+
+  .detail-grid { grid-template-columns: 1fr; gap: 8px; }
+
+  .action-row { flex-wrap: wrap; gap: 6px; }
+  .btn-action { font-size: 0.72rem; padding: 6px 10px; }
+
+  .track-panel .d-flex { flex-direction: column; }
+  .track-panel .btn-submit { width: 100% !important; margin-top: 8px !important; }
+
+  .filter-bar { gap: 6px; }
+  .filter-btn { font-size: 0.72rem; padding: 6px 10px; flex: 1; text-align: center; }
+
+  .form-control, .form-select {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .btn-submit { font-size: 0.9rem; padding: 13px 20px; }
+  .btn-login { font-size: 0.9rem; }
+
+  .tracking-box { padding: 18px 14px; }
+  .tracking-box .track-id { font-size: 1.3rem; letter-spacing: 0.03em; }
+
+  .req-info .meta { display: flex; flex-direction: column; gap: 2px; font-size: 0.7rem; }
+
+  .dashboard-container { padding: 12px; }
+  .login-card { padding: 24px 16px; margin: 0 4px; }
+  .login-wrap { padding: 20px 12px; align-items: flex-start; padding-top: 32px; }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .header-text h1 { font-size: 0.85rem; }
+}
+
+
+/* ── CUSTOM CONFIRM MODAL · "Aurora Glass" ── */
+.cc-overlay {
+  --accent: #ef4444;
+  --accent-2: #f97316;
+  --accent-rgb: 239, 68, 68;
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(var(--accent-rgb), 0.25), transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(217, 119, 6, 0.18), transparent 55%),
+    rgba(8, 12, 24, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+  animation: ccFade 0.3s ease;
+}
+.cc-overlay.show { display: flex; }
+@keyframes ccFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ccPop {
+  0%   { transform: translateY(40px) scale(0.85); opacity: 0; filter: blur(8px); }
+  60%  { filter: blur(0); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes ccGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55), 0 0 40px rgba(var(--accent-rgb), 0.45); }
+  50%     { box-shadow: 0 0 0 14px rgba(var(--accent-rgb), 0), 0 0 60px rgba(var(--accent-rgb), 0.65); }
+}
+@keyframes ccConic {
+  to { transform: rotate(360deg); }
+}
+@keyframes ccBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+.cc-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 24px;
+  padding: 0;
+  box-shadow:
+    0 40px 80px -20px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.6) inset,
+    0 0 0 1px rgba(15,23,42,0.06);
+  animation: ccPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+/* Decorative corner badges */
+.cc-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22), transparent 70%);
+  pointer-events: none;
+}
+.cc-card::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+/* Status strip with monogram + label */
+.cc-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.08), transparent);
+  border-bottom: 1px dashed rgba(15,23,42,0.08);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cc-strip::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ccBlink 1.4s ease-in-out infinite;
+  box-shadow: 0 0 12px var(--accent);
+}
+.cc-strip .cc-ref {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.cc-body {
+  position: relative;
+  padding: 28px 28px 24px;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Hero icon with rotating conic ring */
+.cc-icon-wrap {
+  position: relative;
+  width: 96px; height: 96px;
+  margin: 4px auto 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+.cc-icon-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));
+  animation: ccConic 4s linear infinite;
+  filter: blur(0.5px);
+}
+.cc-icon-wrap::after {
+  content: '';
+  position: absolute; inset: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cc-icon-inner {
+  position: relative;
+  z-index: 2;
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12), rgba(var(--accent-rgb), 0.04));
+  display: flex; align-items: center; justify-content: center;
+  animation: ccGlow 2.4s ease-in-out infinite;
+}
+.cc-icon-inner i {
+  font-size: 2.1rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.cc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.cc-message {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 auto 22px;
+  max-width: 36ch;
+}
+
+/* Buttons — chunky, premium */
+.cc-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 28px 26px;
+}
+.cc-btn {
+  flex: 1;
+  position: relative;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.2s;
+  overflow: hidden;
+}
+.cc-btn.cancel {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.cc-btn.cancel:hover {
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+  transform: translateY(-1px);
+}
+.cc-btn.confirm {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow:
+    0 10px 24px -6px rgba(var(--accent-rgb), 0.55),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.cc-btn.confirm::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.cc-btn.confirm:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 30px -8px rgba(var(--accent-rgb), 0.7),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.cc-btn.confirm:hover::after { transform: translateX(100%); }
+
+/* Variant: LOGOUT — slate primary + gold accent (matches app palette) */
+.cc-overlay.variant-logout {
+  --accent: #0f172a;
+  --accent-2: #d97706;
+  --accent-rgb: 15, 23, 42;
+}
+/* Variant: DANGER — red (default), explicit so swap works */
+.cc-overlay.variant-danger {
+  --accent: #ef4444;
+  --accent-2: #f97316;
+  --accent-rgb: 239, 68, 68;
+}
+
+@media (max-width: 480px) {
+  .cc-card { border-radius: 20px; }
+  .cc-body { padding: 22px 20px 18px; }
+  .cc-actions { padding: 0 20px 22px; flex-direction: column-reverse; }
+  .cc-title { font-size: 1.3rem; }
+  .cc-message { font-size: 0.86rem; }
+  .cc-icon-wrap { width: 84px; height: 84px; }
+  .cc-icon-inner { width: 64px; height: 64px; }
+  .cc-icon-inner i { font-size: 1.8rem; }
+  .cc-strip { padding: 12px 18px; font-size: 0.65rem; }
+}
+
+</style> 
+</head> 
+<body> 
+<div class="toast-container" id="toastContainer"></div> 
+
+<header class="site-header"> 
+  <div class="header-inner"> 
+    <div class="header-brand">
+      <div class="header-seal"><i class="bi bi-shield-check"></i></div> 
+      <div class="header-text"> 
+        <h1>Barangay Bantay Clearance Portal</h1> 
+        <p>Bantay, Ilocos Sur &nbsp;·&nbsp; Official Digital Services</p> 
+      </div> 
+    </div>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div> 
+  <nav class="nav-tabs-custom"> 
+    <button class="nav-tab-btn active" id="tabPublic" onclick="showTab('public')"><i class="bi bi-file-earmark-text"></i> Request Clearance</button> 
+    <button class="nav-tab-btn" id="tabTrack" onclick="showTab('track')"><i class="bi bi-search"></i> Track Request</button> 
+    <button class="nav-tab-btn" id="tabAdmin" onclick="showTab('admin')"><i class="bi bi-shield-lock"></i> Officials Portal</button> 
+  </nav> 
+</header> 
+ 
+<section class="section active" id="sectionPublic"> 
+  <div class="public-hero"> 
+    <h2>Clearance Request Form</h2> 
+    <p>Submit your barangay clearance application online</p> 
+  </div> 
+ 
+  <div class="section-body-container"> 
+    <div class="form-card"> 
+      <form id="clearanceForm" novalidate> 
+        <div class="form-section-title">Personal Information</div> 
+        <div class="row g-3"> 
+          <div class="col-md-3 col-sm-6"> 
+            <label class="form-label">First Name *</label> 
+            <input type="text" class="form-control" id="firstName" required minlength="2" /> 
+          </div> 
+          <div class="col-md-3 col-sm-6"> 
+            <label class="form-label">Last Name *</label> 
+            <input type="text" class="form-control" id="lastName" required minlength="2" /> 
+          </div> 
+          <div class="col-md-3 col-sm-6"> 
+            <label class="form-label">Date of Birth *</label> 
+            <input type="date" class="form-control" id="dob" required /> 
+          </div> 
+          <div class="col-md-3 col-sm-6"> 
+            <label class="form-label">Civil Status *</label> 
+            <select class="form-select" id="civilStatus" required> 
+              <option value="">– Select –</option> 
+              <option>Single</option> 
+              <option>Married</option> 
+              <option>Widowed</option> 
+              <option>Separated</option> 
+            </select> 
+          </div> 
+          <div class="col-md-6 col-12"> 
+            <label class="form-label">Complete Address *</label> 
+            <input type="text" class="form-control" id="address" placeholder="Purok/Block, Street, Bantay, Ilocos Sur" required /> 
+          </div> 
+          <div class="col-md-3 col-sm-6"> 
+            <label class="form-label">Contact Number *</label> 
+            <input type="tel" class="form-control" id="contact" placeholder="09XXXXXXXXX" required pattern="^(09|\+639)\d{9}$" /> 
+          </div> 
+          <div class="col-md-3 col-sm-6"> 
+            <label class="form-label">Email Address</label> 
+            <input type="email" class="form-control" id="email" placeholder="optional@email.com" /> 
+          </div> 
+        </div> 
+ 
+        <div class="form-section-title">Request Details</div> 
+        <div class="row g-3"> 
+          <div class="col-md-4 col-12"> 
+            <label class="form-label">Purpose of Clearance *</label> 
+            <select class="form-select" id="purpose" required> 
+              <option value="">– Select Purpose –</option> 
+              <option>Employment / Job Application</option> 
+              <option>Business Permit</option> 
+              <option>Travel / Visa Requirements</option> 
+              <option>School / Academic Enrollment</option> 
+              <option>Bank / Financial Institution</option> 
+              <option>Government ID / Benefits</option> 
+              <option>Local Government Transaction</option> 
+              <option>Police Clearance Prerequisite</option> 
+              <option>Court / Legal Purpose</option> 
+              <option>Other</option> 
+            </select> 
+          </div> 
+          <div class="col-md-4 col-12" id="otherPurposeWrap" style="display:none;"> 
+            <label class="form-label">Specify Purpose *</label> 
+            <input type="text" class="form-control" id="otherPurpose" placeholder="Describe your purpose..." /> 
+          </div> 
+          <div class="col-md col-12"> 
+            <label class="form-label">Additional Notes</label> 
+            <input type="text" class="form-control" id="notes" placeholder="Any additional information (optional)..." /> 
+          </div> 
+        </div> 
+ 
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Clearance Request</button> 
+      </form> 
+      <div id="formResult"></div> 
+    </div> 
+  </div> 
+</section> 
+ 
+<section class="section" id="sectionTrack"> 
+  <div class="public-hero"> 
+    <h2>Track Your Request</h2> 
+    <p>Enter your Tracking ID to check your application status</p> 
+  </div> 
+ 
+  <div class="section-body-container track-panel"> 
+    <div class="form-card"> 
+      <label class="form-label">Tracking ID</label> 
+      <div class="d-flex gap-2"> 
+        <input type="text" class="form-control" id="trackIdInput" placeholder="e.g. BRY-20260608-A1B2" style="text-transform:uppercase;" /> 
+        <button class="btn-submit m-0" onclick="trackRequest()">Search</button> 
+      </div> 
+      <div id="trackResult"></div> 
+    </div> 
+  </div> 
+</section> 
+ 
+<section class="section" id="sectionAdmin"> 
+  <div id="loginPanel" class="login-wrap"> 
+    <div class="login-card"> 
+      <div class="lock-icon"><i class="bi bi-shield-lock-fill"></i></div> 
+      <h2>Officials Portal</h2> 
+      <p>Restricted access for authorized barangay officials only</p> 
+ 
+      <label class="form-label">Username</label> 
+      <input type="text" class="form-control mb-2" id="adminUser" onkeydown="if(event.key==='Enter')doLogin()" /> 
+ 
+      <label class="form-label">Password</label> 
+      <input type="password" class="form-control mb-3" id="adminPass" onkeydown="if(event.key==='Enter')doLogin()" /> 
+ 
+      <button class="btn-login" onclick="doLogin()">Sign In</button> 
+      <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:16px; margin-bottom:0;"> 
+        Demo credentials: <strong>admin</strong> / <strong>barangay2026</strong> 
+      </p> 
+    </div> 
+  </div> 
+ 
+  <div id="dashboardPanel" class="dashboard-container" style="display:none;"> 
+    <div class="dashboard-header"> 
+      <div> 
+        <h2>Clearance Management Dashboard</h2> 
+        <span id="dashDate" style="color: #94a3b8; font-size: 0.85rem;"></span> 
+      </div> 
+      <button class="btn-logout" onclick="doLogout()" title="Sign Out" aria-label="Sign Out">
+        <i class="bi bi-box-arrow-right"></i>
+      </button> 
+    </div> 
+ 
+    <div class="stats-bar" id="statsBar"> 
+      <div class="stat-cell"> 
+        <div class="lbl">Total Requests</div> 
+        <div class="num" id="statTotal">0</div> 
+      </div> 
+      <div class="stat-cell"> 
+        <div class="lbl">Pending Action</div> 
+        <div class="num gold" id="statPending">0</div> 
+      </div> 
+      <div class="stat-cell"> 
+        <div class="lbl">Approved Issuances</div> 
+        <div class="num green" id="statApproved">0</div> 
+      </div> 
+      <div class="stat-cell"> 
+        <div class="lbl">Rejected Apps</div> 
+        <div class="num red" id="statRejected">0</div> 
+      </div> 
+    </div> 
+ 
+    <div class="filter-bar"> 
+      <button class="filter-btn active" id="fAll" onclick="setFilter('all')">All Documents</button> 
+      <button class="filter-btn pending" id="fPending" onclick="setFilter('pending')">Pending</button> 
+      <button class="filter-btn approved" id="fApproved" onclick="setFilter('approved')">Approved</button> 
+      <button class="filter-btn rejected" id="fRejected" onclick="setFilter('rejected')">Rejected</button> 
+      <input type="text" class="search-input form-control" id="searchInput" placeholder="Search name or ID..." oninput="debounceSearch(this.value)" /> 
+    </div> 
+ 
+    <div class="requests-list-wrapper"> 
+      <div class="requests-list" id="requestsList"></div> 
+    </div> 
+  </div> 
+</section> 
+
+<script> 
+let isLoggedIn = false;
+let currentFilter = 'all';
+
+function toggleMobileNav() {
+  const nav = document.querySelector('.nav-tabs-custom');
+  const btn = document.getElementById('hamburgerBtn');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+function closeMobileNav() {
+  const nav = document.querySelector('.nav-tabs-custom');
+  const btn = document.getElementById('hamburgerBtn');
+  nav.classList.remove('open');
+  btn.classList.remove('open');
+}
+
+const STORAGE_KEY = 'brgy_clearance_requests'; 
+function loadRequests() { 
+  try { 
+    const raw = localStorage.getItem(STORAGE_KEY); 
+    return raw ? JSON.parse(raw) : []; 
+  } catch (e) { 
+    return []; 
+  } 
+} 
+function saveRequests(data) { 
+  try { 
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); 
+    return true; 
+  } catch (e) { 
+    return false; 
+  } 
+} 
+
+function simulateNetworkDelay(ms = 1000) { 
+  return new Promise(resolve => setTimeout(resolve, ms)); 
+} 
+async function asyncSaveRequest(requestData) { 
+  await simulateNetworkDelay(1000); 
+  const requests = loadRequests(); 
+  requests.push(requestData); 
+  if (!saveRequests(requests)) throw new Error('Storage failure'); 
+  return requestData; 
+} 
+
+let searchTimer = null; 
+function debounceSearch(val) { 
+  clearTimeout(searchTimer); 
+  searchTimer = setTimeout(() => { 
+    renderDashboard(currentFilter, val.toLowerCase().trim()); 
+  }, 200); 
+} 
+
+function showToast(msg, type = 'default') {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const icons = {
+    success: 'bi-check-circle-fill',
+    error:   'bi-exclamation-octagon-fill',
+    default: 'bi-info-circle-fill',
+  };
+  const titles = { success: 'Success', error: 'Error', default: 'Notice' };
+  const el = document.createElement('div');
+  el.className = `toast-item ${type}`;
+  el.innerHTML = `
+    <span class="toast-ico"><i class="bi ${icons[type] || icons.default}"></i></span>
+    <div class="toast-body">
+      <span class="toast-title">${titles[type] || titles.default}</span>
+      <span class="toast-msg"></span>
+    </div>
+    <button class="toast-close" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+  `;
+  el.querySelector('.toast-msg').textContent = msg;
+  const dismiss = () => {
+    el.classList.add('toast-out');
+    setTimeout(() => el.remove(), 350);
+  };
+  el.querySelector('.toast-close').addEventListener('click', dismiss);
+  container.appendChild(el);
+  setTimeout(dismiss, 3000);
+}
+
+function showTab(tab) { 
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); 
+  document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active')); 
+  if (tab === 'public') { 
+    document.getElementById('sectionPublic').classList.add('active'); 
+    document.getElementById('tabPublic').classList.add('active'); 
+  } else if (tab === 'track') { 
+    document.getElementById('sectionTrack').classList.add('active'); 
+    document.getElementById('tabTrack').classList.add('active'); 
+  } else if (tab === 'admin') { 
+    document.getElementById('sectionAdmin').classList.add('active'); 
+    document.getElementById('tabAdmin').classList.add('active'); 
+    if (isLoggedIn) renderDashboard(); 
+  }
+  closeMobileNav();
+} 
+
+document.getElementById('purpose').addEventListener('change', function () { 
+  const wrap = document.getElementById('otherPurposeWrap'); 
+  const otherInput = document.getElementById('otherPurpose');
+  if (this.value === 'Other') {
+    wrap.style.display = 'block';
+    otherInput.setAttribute('required', 'required');
+  } else {
+    wrap.style.display = 'none';
+    otherInput.removeAttribute('required');
+    otherInput.value = ''; 
+  }
+}); 
+
+document.getElementById('clearanceForm').addEventListener('submit', async function (e) { 
+  e.preventDefault(); 
+  const form = e.target; 
+  const submitBtn = document.getElementById('submitBtn');
+  const formResult = document.getElementById('formResult');
+  
+  formResult.innerHTML = '';
+  const fields = ['firstName', 'lastName', 'dob', 'civilStatus', 'address', 'contact', 'purpose']; 
+  let valid = true; 
+  
+  fields.forEach(id => { 
+    const el = document.getElementById(id); 
+    if (!el.checkValidity()) { 
+      el.classList.add('is-invalid'); 
+      valid = false; 
+    } else { 
+      el.classList.remove('is-invalid'); 
+    } 
+  }); 
+
+  if (!valid) {
+    showToast('Please correct validation items before submitting.', 'error');
+    return;
+  }
+
+  const today = new Date();
+  const dateStr = today.getFullYear() + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0');
+  const randStr = Math.random().toString(36).substring(2, 6).toUpperCase();
+  const trackId = `BRY-${dateStr}-${randStr}`;
+
+  const purposeSelect = document.getElementById('purpose').value;
+  const finalPurpose = purposeSelect === 'Other' ? document.getElementById('otherPurpose').value.trim() : purposeSelect;
+
+  const payload = {
+    id: trackId,
+    firstName: document.getElementById('firstName').value.trim(),
+    lastName: document.getElementById('lastName').value.trim(),
+    dob: document.getElementById('dob').value,
+    civilStatus: document.getElementById('civilStatus').value,
+    address: document.getElementById('address').value.trim(),
+    contact: document.getElementById('contact').value.trim(),
+    email: document.getElementById('email').value.trim() || 'N/A',
+    purpose: finalPurpose,
+    notes: document.getElementById('notes').value.trim() || 'None',
+    status: 'pending',
+    dateSubmitted: today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = `Processing Request...`;
+
+  try {
+    await asyncSaveRequest(payload);
+    showToast('Application sent successfully!', 'success');
+    
+    formResult.innerHTML = `
+      <div class="tracking-box">
+        <div class="label">Your Clearance Tracking ID</div>
+        <div class="track-id">${payload.id}</div>
+        <div class="note">Save this code to check your request processing status under the "Track Request" tab.</div>
+      </div>
+    `;
+    form.reset();
+    document.getElementById('otherPurposeWrap').style.display = 'none';
+  } catch (error) {
+    showToast('Submission error.', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'Submit Clearance Request';
+  }
+});
+
+function trackRequest() {
+  const inputVal = document.getElementById('trackIdInput').value.trim().toUpperCase();
+  const resultDiv = document.getElementById('trackResult');
+  
+  if (!inputVal) {
+    showToast('Please type in a Tracking ID.', 'error');
+    return;
+  }
+  
+  const requests = loadRequests();
+  const matched = requests.find(r => r.id === inputVal);
+  
+  if (!matched) {
+    resultDiv.innerHTML = `
+      <div class="empty-state mt-3">
+        <div class="icon"><i class="bi bi-search"></i></div>
+        <p class="m-0">No tracking details found for ID application <strong>${inputVal}</strong>.</p>
+      </div>`;
+    return;
+  }
+  
+  let statusClass = matched.status;
+  resultDiv.innerHTML = `
+    <div class="card mt-3 border-0 bg-light p-3 rounded">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-bold text-secondary small">Application Progress State</span>
+        <span class="status-badge ${statusClass}">${matched.status}</span>
+      </div>
+      <h5 class="mb-1" style="font-size:1.1rem; font-weight:700; color:var(--primary);">${matched.firstName} ${matched.lastName}</h5>
+      <p class="small text-muted mb-2">Purpose: ${matched.purpose} | Filed: ${matched.dateSubmitted}</p>
+      <div class="p-2 bg-white rounded border small text-secondary">
+        <i class="bi bi-info-circle-fill text-primary"></i> Present your tracking code when claiming certification at the barangay hall window.
+      </div>
+    </div>
+  `;
+}
+
+function doLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value.trim();
+  if (u === 'admin' && p === 'barangay2026') {
+    isLoggedIn = true;
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('dashboardPanel').style.display = 'flex';
+    document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    renderDashboard();
+    showToast('Authenticated workspace loaded.', 'success');
+  } else {
+    showToast('Invalid credentials provided.', 'error');
+  }
+}
+
+async function doLogout() {
+  const ok = await customConfirm({
+    title: 'Sign out of workspace?',
+    message: 'You will be returned to the login screen. Any unsaved changes will be lost.',
+    confirmText: 'Sign Out',
+    cancelText: 'Stay',
+    variant: 'logout'
+  });
+  if (!ok) return;
+  isLoggedIn = false;
+  currentFilter = 'all';
+  const u = document.getElementById('adminUser'); if (u) u.value = '';
+  const pw = document.getElementById('adminPass'); if (pw) pw.value = '';
+  const si = document.getElementById('searchInput'); if (si) si.value = '';
+  document.getElementById('dashboardPanel').style.display = 'none';
+  document.getElementById('loginPanel').style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('You have been signed out.', 'success');
+}
+
+function setFilter(type) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if(type==='all') document.getElementById('fAll').classList.add('active');
+  if(type==='pending') document.getElementById('fPending').classList.add('active');
+  if(type==='approved') document.getElementById('fApproved').classList.add('active');
+  if(type==='rejected') document.getElementById('fRejected').classList.add('active');
+  renderDashboard(type, document.getElementById('searchInput').value.toLowerCase().trim());
+}
+
+function updateStatus(id, newStatus) {
+  let requests = loadRequests();
+  requests = requests.map(r => {
+    if (r.id === id) r.status = newStatus;
+    return r;
+  });
+  saveRequests(requests);
+  renderDashboard(currentFilter, document.getElementById('searchInput').value.toLowerCase().trim());
+  showToast(`Request updated to ${newStatus}`, 'success');
+}
+
+async function deleteRequest(id) {
+  const ok = await customConfirm({
+    title: 'Archive this record?',
+    message: 'This clearance request will be permanently removed from the registry. This action cannot be undone.',
+    confirmText: 'Yes, Archive',
+    cancelText: 'Keep It'
+  });
+  if(!ok) return;
+  let requests = loadRequests();
+  requests = requests.filter(r => r.id !== id);
+  saveRequests(requests);
+  renderDashboard(currentFilter, document.getElementById('searchInput').value.toLowerCase().trim());
+  showToast('Record deleted successfully.', 'default');
+}
+
+function renderDashboard(filter = 'all', query = '') {
+  const list = document.getElementById('requestsList');
+  const requests = loadRequests();
+  
+  let total = requests.length;
+  let pending = requests.filter(r => r.status === 'pending').length;
+  let approved = requests.filter(r => r.status === 'approved').length;
+  let rejected = requests.filter(r => r.status === 'rejected').length;
+  
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statApproved').textContent = approved;
+  document.getElementById('statRejected').textContent = rejected;
+
+  let filtered = requests;
+  if (filter !== 'all') {
+    filtered = filtered.filter(r => r.status === filter);
+  }
+  if (query) {
+    filtered = filtered.filter(r => 
+      (r.firstName + ' ' + r.lastName).toLowerCase().includes(query) || 
+      r.id.toLowerCase().includes(query)
+    );
+  }
+
+  list.innerHTML = '';
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="icon"><i class="bi bi-folder-x"></i></div>
+        <p class="m-0">No document clearance requests match criteria.</p>
+      </div>`;
+    return;
+  }
+
+  filtered.forEach(r => {
+    const init = (r.firstName[0] || '') + (r.lastName[0] || '');
+    const card = document.createElement('div');
+    card.className = 'request-card';
+    card.innerHTML = `
+      <div class="request-card-header">
+        <div class="req-avatar">${init}</div>
+        <div class="req-info">
+          <div class="name">${r.firstName} ${r.lastName}</div>
+          <div class="meta">ID: ${r.id}</div>
+        </div>
+        <span class="status-badge ${r.status}">${r.status}</span>
+      </div>
+      <div class="request-card-body">
+        <div class="detail-grid">
+          <div class="detail-item"><div class="lbl">Contact</div><div class="val">${r.contact}</div></div>
+          <div class="detail-item"><div class="lbl">Purpose</div><div class="val">${r.purpose}</div></div>
+          <div class="detail-item"><div class="lbl">Filed Date</div><div class="val">${r.dateSubmitted}</div></div>
+          <div class="detail-item"><div class="lbl">Notes</div><div class="val">${r.notes}</div></div>
+        </div>
+        <div class="action-row">
+          ${r.status === 'pending' ? `
+            <button class="btn-action approve" onclick="updateStatus('${r.id}', 'approved')">Approve</button>
+            <button class="btn-action reject" onclick="updateStatus('${r.id}', 'rejected')">Reject</button>
+          ` : ''}
+          <button class="btn-action delete" onclick="deleteRequest('${r.id}')"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+</script> 
+
+<div class="cc-overlay variant-danger" id="ccOverlay" role="dialog" aria-modal="true" aria-labelledby="ccTitle">
+  <div class="cc-card">
+    <div class="cc-strip">
+      <span id="ccLabel">Confirmation Required</span>
+      <span class="cc-ref" id="ccRef">#REF-0000</span>
+    </div>
+    <div class="cc-body">
+      <div class="cc-icon-wrap">
+        <div class="cc-icon-inner"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      </div>
+      <div class="cc-title" id="ccTitle">Are you sure?</div>
+      <div class="cc-message" id="ccMessage">Please confirm this action.</div>
+    </div>
+    <div class="cc-actions">
+      <button class="cc-btn cancel" id="ccCancel" type="button">Cancel</button>
+      <button class="cc-btn confirm" id="ccConfirm" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+<script>
+function customConfirm({title='Are you sure?', message='Please confirm this action.', confirmText='Confirm', cancelText='Cancel', variant='danger'} = {}) {
+  return new Promise(resolve => {
+    const overlay = document.getElementById('ccOverlay');
+    const iconEl = overlay.querySelector('.cc-icon-inner i');
+    overlay.classList.remove('variant-logout', 'variant-danger');
+    overlay.classList.add('variant-' + variant);
+    iconEl.className = variant === 'logout'
+      ? 'bi bi-box-arrow-right'
+      : 'bi bi-exclamation-triangle-fill';
+    document.getElementById('ccLabel').textContent = variant === 'logout' ? 'Session Action' : 'Confirmation Required';
+    document.getElementById('ccRef').textContent = '#' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    document.getElementById('ccTitle').textContent = title;
+    document.getElementById('ccMessage').textContent = message;
+    const okBtn = document.getElementById('ccConfirm');
+    const noBtn = document.getElementById('ccCancel');
+    okBtn.textContent = confirmText;
+    noBtn.textContent = cancelText;
+    overlay.classList.add('show');
+    const close = (val) => {
+      overlay.classList.remove('show');
+      okBtn.onclick = noBtn.onclick = overlay.onclick = null;
+      document.removeEventListener('keydown', onKey);
+      resolve(val);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close(false);
+      if (e.key === 'Enter') close(true);
+    };
+    okBtn.onclick = () => close(true);
+    noBtn.onclick = () => close(false);
+    overlay.onclick = (e) => { if (e.target === overlay) close(false); };
+    document.addEventListener('keydown', onKey);
+    setTimeout(() => okBtn.focus(), 50);
+  });
+}
+</script>
+
+</body> 
+</html>
